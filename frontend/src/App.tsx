@@ -96,13 +96,13 @@ function App() {
       <Navbar />
 
       <main>
-        <MarketOverview
+        {/* <MarketOverview
           totalCoins={coins.length}
           totalMarketCap={totalMarketCap}
           totalVolume={totalVolume}
           gainers={gainers}
           losers={losers}
-        />
+        /> */}
 
         <h2>Cryptocurrency List</h2>
 
