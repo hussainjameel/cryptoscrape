@@ -1,9 +1,12 @@
 
 import { useEffect, useState } from 'react'
-import Navbar from './Navbar.tsx'
-import MarketOverview from './MarketOverview.tsx'
 
-// Structure of an individual cryptocurrency
+import Navbar from './Navbar.tsx'
+import DashboardHeader from './DashboardHeader.tsx'
+import MarketOverview from './MarketOverview.tsx'
+import CryptoTable from './CryptoTable.tsx'
+
+// Individual cryptocurrency structure
 interface Coin {
   id: number
   rank: number
@@ -12,10 +15,13 @@ interface Coin {
   price: number
   market_cap?: number
   volume_24h?: number
+  percent_change_1h?: number
   percent_change_24h?: number
+  percent_change_7d?: number
+  circulating_supply?: number
 }
 
-// Structure of the complete PHP API response
+// PHP API response structure
 interface ApiResponse {
   success: boolean
   source: string
@@ -29,89 +35,123 @@ interface ApiResponse {
 
 function App() {
   const [coins, setCoins] = useState<Coin[]>([])
+  const [scrapedAt, setScrapedAt] = useState<string>('')
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
 
   // Fetch cryptocurrency data from PHP API
+  const fetchCoins = async () => {
+    try {
+      setLoading(true)
+      setError(null)
+
+      const response = await fetch('/api.php')
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch cryptocurrency data')
+      }
+
+      const result: ApiResponse = await response.json()
+
+      if (!result.success) {
+        throw new Error('API could not retrieve cryptocurrency data')
+      }
+
+      setCoins(result.data)
+      setScrapedAt(result.scraped_at)
+
+    } catch (error: unknown) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Fetch data when the component first loads
   useEffect(() => {
-    fetch('/api.php')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Failed to fetch cryptocurrency data')
-        }
-
-        return response.json()
-      })
-      .then((result: ApiResponse) => {
-
-        // Inspect the API response in browser console
-        console.log('First coin from API:', result.data[0])
-        console.log('Available coin fields:', Object.keys(result.data[0] ?? {}))
-
-        setCoins(result.data)
-        setLoading(false)
-      })
-      .catch((error: unknown) => {
-        setError(
-          error instanceof Error
-            ? error.message
-            : 'Something went wrong'
-        )
-        setLoading(false)
-      })
+    void fetchCoins()
   }, [])
 
-  // Calculate total market capitalisation
+  // Calculate market statistics
   const totalMarketCap = coins.reduce(
     (total, coin) => total + Number(coin.market_cap ?? 0),
     0
   )
 
-  // Calculate total 24-hour trading volume
   const totalVolume = coins.reduce(
     (total, coin) => total + Number(coin.volume_24h ?? 0),
     0
   )
 
-  // Count cryptocurrencies with positive 24-hour change
   const gainers = coins.filter(
     coin => Number(coin.percent_change_24h ?? 0) > 0
   ).length
 
-  // Count cryptocurrencies with negative 24-hour change
   const losers = coins.filter(
     coin => Number(coin.percent_change_24h ?? 0) < 0
   ).length
 
-  if (loading) {
-    return <h2>Loading cryptocurrencies...</h2>
-  }
 
-  if (error) {
-    return <h2>Error: {error}</h2>
+  const btcMarketCap = coins.find(
+  coin => coin.symbol === 'BTC'
+)?.market_cap ?? 0
+
+const ethMarketCap = coins.find(
+  coin => coin.symbol === 'ETH'
+)?.market_cap ?? 0
+
+const btcDominance = totalMarketCap > 0
+  ? (btcMarketCap / totalMarketCap) * 100
+  : 0
+
+const ethDominance = totalMarketCap > 0
+  ? (ethMarketCap / totalMarketCap) * 100
+  : 0
+
+  if (error && coins.length === 0) {
+    return (
+      <div className="app">
+        <Navbar />
+        <main>
+          <h2>Error: {error}</h2>
+          <button onClick={fetchCoins}>Try again</button>
+        </main>
+      </div>
+    )
   }
 
   return (
     <div className="app">
+
       <Navbar />
 
       <main>
-        {/* <MarketOverview
+
+        <DashboardHeader
+          totalCoins={coins.length}
+          scrapedAt={scrapedAt}
+          onRefresh={fetchCoins}
+          loading={loading}
+        />
+
+        <MarketOverview
           totalCoins={coins.length}
           totalMarketCap={totalMarketCap}
           totalVolume={totalVolume}
           gainers={gainers}
           losers={losers}
-        /> */}
+          btcDominance={btcDominance}
+          ethDominance={ethDominance}
+        />
 
-        <h2>Cryptocurrency List</h2>
+        <CryptoTable coins={coins} />
 
-        {coins.map(coin => (
-          <div key={coin.id}>
-            {coin.rank}. {coin.name} ({coin.symbol})
-          </div>
-        ))}
       </main>
+
     </div>
   )
 }
