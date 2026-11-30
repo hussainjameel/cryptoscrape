@@ -40,13 +40,15 @@ function App() {
   const [error, setError] = useState<string | null>(null)
   const [search, setSearch] = useState<string>('')
 
+  const API_URL = import.meta.env.VITE_API_URL
+
   // Fetch cryptocurrency data from PHP API
   const fetchCoins = async () => {
     try {
       setLoading(true)
       setError(null)
 
-      const response = await fetch('/api.php')
+      const response = await fetch(`${API_URL}/api.php`)
 
       if (!response.ok) {
         throw new Error('Failed to fetch cryptocurrency data')
