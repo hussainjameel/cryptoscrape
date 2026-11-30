@@ -1,9 +1,10 @@
 
 .crypto-table-section {
-  background: #141A22;
-  border: 1px solid #232B36;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
 }
 
 /* Toolbar */
@@ -14,8 +15,11 @@
   flex-wrap: wrap;
   gap: 12px;
   padding: 16px;
-  border-bottom: 1px solid #232B36;
+  background: rgba(16, 26, 41, 0.65);
+  border-bottom: 1px solid var(--border-color);
 }
+
+/* Search */
 
 .table-search {
   display: flex;
@@ -24,10 +28,19 @@
   width: 280px;
   height: 36px;
   padding: 0 12px;
-  background: #0D1117;
-  border: 1px solid #232B36;
+
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
-  color: #8E99AA;
+
+  color: var(--accent-cyan);
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.table-search:focus-within {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
 }
 
 .table-search input {
@@ -36,13 +49,15 @@
   background: none;
   border: none;
   outline: none;
-  color: #E6EAF0;
+  color: var(--text-primary);
   font: 500 13px 'Manrope', sans-serif;
 }
 
 .table-search input::placeholder {
-  color: #8E99AA;
+  color: var(--text-muted);
 }
+
+/* Filters and sorting */
 
 .filter-buttons,
 .sort-controls {
@@ -57,31 +72,55 @@
 }
 
 .sort-label {
-  color: #8E99AA;
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
 }
 
+/* Buttons */
+
 .chip {
   min-height: 36px;
   padding: 8px 12px;
+
   background: transparent;
-  border: 1px solid #232B36;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
-  color: #B4BECD;
+
+  color: var(--text-secondary);
   font: 600 13px 'Manrope', sans-serif;
   cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.chip:hover {
-  border-color: #E8B64C;
+.chip:hover:not(:disabled) {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  background: rgba(0, 229, 255, 0.05);
 }
 
-.chip.selected {
-  background: #E8B64C;
-  color: #0D1117;
-  border-color: #E8B64C;
+/* Active filter */
+
+.filter-buttons .chip.selected {
+  background: rgba(0, 229, 255, 0.12);
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Active sort */
+
+.sort-controls .chip.selected {
+  background: rgba(155, 123, 255, 0.13);
+  color: var(--accent-violet);
+  border-color: var(--accent-violet);
+  box-shadow: var(--glow-violet);
 }
 
 /* Table */
@@ -99,9 +138,10 @@
 
 .crypto-table th {
   padding: 12px 16px;
-  background: #111720;
-  border-bottom: 1px solid #232B36;
-  color: #8E99AA;
+  background: #0D1624;
+  border-bottom: 1px solid var(--border-color);
+
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -112,11 +152,15 @@
 
 .crypto-table td {
   padding: 13px 16px;
-  border-bottom: 1px solid #1B222C;
+  border-bottom: 1px solid rgba(38, 54, 75, 0.55);
+
   font-size: 14px;
   font-weight: 500;
   text-align: right;
   white-space: nowrap;
+
+  color: var(--text-primary);
+  transition: background 0.2s ease;
 }
 
 .crypto-table th:nth-child(1),
@@ -127,12 +171,22 @@
 }
 
 .crypto-table td:first-child {
-  color: #8E99AA;
+  color: var(--text-muted);
   width: 48px;
 }
 
-.crypto-table tr:hover td {
-  background: #18202A;
+/* Row hover */
+
+.crypto-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.crypto-table tbody tr:hover td {
+  background: rgba(0, 229, 255, 0.035);
+}
+
+.crypto-table tbody tr:hover td:first-child {
+  color: var(--accent-cyan);
 }
 
 .price-cell {
@@ -151,51 +205,110 @@
   width: 30px;
   height: 30px;
   flex-shrink: 0;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   border-radius: 50%;
-  background: #E8B64C;
-  color: #0D1117;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 229, 255, 0.2),
+    rgba(155, 123, 255, 0.2)
+  );
+
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: var(--accent-cyan);
+
   font-size: 10px;
   font-weight: 800;
+
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.08);
 }
 
 .coin-name {
-  color: #E6EAF0;
+  color: var(--text-primary);
   font-weight: 700;
 }
 
+
+.currency-value {
+  color: #FFE45C;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 228, 92, 0.2);
+}
+
+/* Coin ticker symbols */
+
+
 .coin-symbol {
-  color: #8E99AA;
+  color: #B69AFF;
   font-size: 12px;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(182, 154, 255, 0.25);
 }
 
 /* Price changes */
 
-.positive {
-  color: #3DD6A0;
+.crypto-table td.positive {
+  color: var(--color-positive) !important;
 }
 
-.negative {
-  color: #FF7A7A;
+.crypto-table td.negative {
+  color: var(--color-negative) !important;
 }
 
-.neutral {
-  color: #8E99AA;
+.crypto-table td.neutral {
+  color: var(--text-secondary) !important;
 }
+
+/* Neon purple currency symbols */
+
+.currency-symbol {
+  color: #B69AFF;
+  font-weight: 800;
+  text-shadow: 0 0 8px rgba(182, 154, 255, 0.4);
+}
+
+/* Empty state */
 
 .empty-message {
   text-align: center !important;
   padding: 32px !important;
-  color: #8E99AA;
+  color: var(--text-secondary) !important;
 }
 
+/* Footer and pagination */
+
 .table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
   padding: 14px 16px;
-  color: #8E99AA;
+
+  background: rgba(16, 26, 41, 0.5);
+  color: var(--text-secondary);
   font-size: 13px;
+
+  border-top: 1px solid rgba(38, 54, 75, 0.4);
 }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Responsive */
 
 @media (max-width: 900px) {
   .sort-controls {
@@ -211,5 +324,14 @@
 
   .table-search {
     width: 100%;
+  }
+
+  .table-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
   }
 }

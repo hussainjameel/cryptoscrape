@@ -8,11 +8,14 @@
   align-items: center;
   gap: 36px;
 
-  background: #0D1117;
-  border-bottom: 1px solid #232B36;
+  background: rgba(8, 13, 22, 0.92);
+  border-bottom: 1px solid var(--border-color);
 
-  color: #E6EAF0;
+  color: var(--text-primary);
   font-family: 'Manrope', sans-serif;
+
+  position: relative;
+  z-index: 10;
 }
 
 /* Logo */
@@ -26,6 +29,17 @@
   font-weight: 800;
   letter-spacing: -0.01em;
   white-space: nowrap;
+}
+
+/* Neon logo */
+
+.navbar-brand svg rect {
+  fill: var(--accent-cyan);
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.45));
+}
+
+.navbar-brand svg path {
+  stroke: var(--bg-primary);
 }
 
 /* Navigation */
@@ -42,20 +56,23 @@
   display: flex;
   align-items: center;
 
-  color: #B4BECD;
+  color: var(--text-secondary);
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
+
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-links a:hover {
-  color: #FFFFFF;
+  color: var(--accent-cyan);
 }
 
 .nav-links a.active {
-  color: #FFFFFF;
-  border-bottom: 2px solid #E8B64C;
+  color: var(--accent-cyan);
+  border-bottom: 2px solid var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
 }
 
 /* Flexible spacing */
@@ -75,11 +92,18 @@
   align-items: center;
   gap: 10px;
 
-  background: #141A22;
-  border: 1px solid #232B36;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
 
-  color: #8E99AA;
+  color: var(--text-secondary);
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar-search:focus-within {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
 }
 
 .navbar-search input {
@@ -90,17 +114,18 @@
   border: none;
   outline: none;
 
-  color: #E6EAF0;
+  color: var(--text-primary);
   font: 500 13px 'Manrope', sans-serif;
 }
 
 .navbar-search input::placeholder {
-  color: #8E99AA;
+  color: var(--text-muted);
 }
 
 .navbar-search kbd {
   font: 600 11px 'Manrope', sans-serif;
-  border: 1px solid #2C3541;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   padding: 2px 6px;
 }
@@ -116,12 +141,20 @@
   align-items: center;
   justify-content: center;
 
-  background: #141A22;
-  border: 1px solid #232B36;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
 
-  color: #B4BECD;
+  color: var(--accent-violet);
   cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-violet);
+  box-shadow: var(--glow-violet);
+  color: var(--accent-cyan);
 }
 
 /* Responsive */

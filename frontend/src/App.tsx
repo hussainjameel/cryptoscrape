@@ -15,9 +15,9 @@ interface Coin {
   price: number
   market_cap?: number
   volume_24h?: number
-  percent_change_1h?: number
-  percent_change_24h?: number
-  percent_change_7d?: number
+  change_1h?: number
+  change_24h?: number
+  change_7d?: number
   circulating_supply?: number
 }
 
@@ -38,6 +38,7 @@ function App() {
   const [scrapedAt, setScrapedAt] = useState<string>('')
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
+  const [search, setSearch] = useState<string>('')
 
   // Fetch cryptocurrency data from PHP API
   const fetchCoins = async () => {
@@ -87,13 +88,13 @@ function App() {
     0
   )
 
-  const gainers = coins.filter(
-    coin => Number(coin.percent_change_24h ?? 0) > 0
-  ).length
+const gainers = coins.filter(
+  coin => Number(coin.change_24h ?? 0) > 0
+).length
 
-  const losers = coins.filter(
-    coin => Number(coin.percent_change_24h ?? 0) < 0
-  ).length
+const losers = coins.filter(
+  coin => Number(coin.change_24h ?? 0) < 0
+).length
 
 
   const btcMarketCap = coins.find(
@@ -115,7 +116,10 @@ const ethDominance = totalMarketCap > 0
   if (error && coins.length === 0) {
     return (
       <div className="app">
-        <Navbar />
+        <Navbar
+          search={search}
+          onSearchChange={setSearch}
+        />
         <main>
           <h2>Error: {error}</h2>
           <button onClick={fetchCoins}>Try again</button>
@@ -127,7 +131,10 @@ const ethDominance = totalMarketCap > 0
   return (
     <div className="app">
 
-      <Navbar />
+      <Navbar
+  search={search}
+  onSearchChange={setSearch}
+/>
 
       <main>
 
@@ -148,7 +155,11 @@ const ethDominance = totalMarketCap > 0
           ethDominance={ethDominance}
         />
 
-        <CryptoTable coins={coins} />
+        <CryptoTable
+          coins={coins}
+          search={search}
+          onSearchChange={setSearch}
+        />
 
       </main>
 

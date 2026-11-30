@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './CryptoTable.css'
 
 interface Coin {
@@ -10,24 +10,32 @@ interface Coin {
   price: number
   market_cap?: number
   volume_24h?: number
-  percent_change_1h?: number
-  percent_change_24h?: number
-  percent_change_7d?: number
+  change_1h?: number
+  change_24h?: number
+  change_7d?: number
   circulating_supply?: number
 }
 
 interface CryptoTableProps {
   coins: Coin[]
+  search: string
+  onSearchChange: (value: string) => void
 }
 
 type FilterType = 'All' | 'Gainers' | 'Losers' | 'Top 10' | 'Stablecoins'
 
 type SortType = 'rank' | 'price' | 'market_cap'
 
-function CryptoTable({ coins }: CryptoTableProps) {
-  const [search, setSearch] = useState('')
+function CryptoTable({ coins, search, onSearchChange }: CryptoTableProps) {
   const [activeFilter, setActiveFilter] = useState<FilterType>('All')
   const [sortBy, setSortBy] = useState<SortType>('rank')
+  const [currentPage, setCurrentPage] = useState(1)
+
+  useEffect(() => {
+  setCurrentPage(1)
+}, [search, activeFilter, sortBy])
+
+const coinsPerPage = 10
 
   const stablecoins = [
     'USDT', 'USDC', 'DAI', 'USDE', 'USDS', 'USDE'
@@ -41,7 +49,7 @@ function CryptoTable({ coins }: CryptoTableProps) {
 
   // Apply selected filter
   const filteredCoins = searchedCoins.filter(coin => {
-    const change = Number(coin.percent_change_24h ?? 0)
+    const change = Number(coin.change_24h ?? 0)
 
     switch (activeFilter) {
       case 'Gainers':
@@ -75,15 +83,33 @@ function CryptoTable({ coins }: CryptoTableProps) {
     }
   })
 
-  const formatCurrency = (value?: number) => {
-    if (value == null) return '—'
+  const totalPages = Math.ceil(
+  sortedCoins.length / coinsPerPage
+)
 
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: value < 1 ? 4 : 2
-    }).format(value)
-  }
+const startIndex = (currentPage - 1) * coinsPerPage
+
+const paginatedCoins = sortedCoins.slice(
+  startIndex,
+  startIndex + coinsPerPage
+)
+
+
+const formatCurrency = (value?: number) => {
+  if (value == null) return '—'
+
+  const formatted = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: value < 1 ? 4 : 2
+  }).format(value)
+
+  return (
+    <span className="currency-value">
+      {formatted}
+    </span>
+  )
+}
 
   const formatCompact = (value?: number) => {
     if (value == null) return '—'
@@ -126,7 +152,7 @@ function CryptoTable({ coins }: CryptoTableProps) {
             type="text"
             placeholder="Filter by name or symbol"
             value={search}
-            onChange={event => setSearch(event.target.value)}
+            onChange={event => onSearchChange(event.target.value)}
           />
         </label>
 
@@ -188,7 +214,7 @@ function CryptoTable({ coins }: CryptoTableProps) {
           </thead>
 
           <tbody>
-            {sortedCoins.map(coin => (
+            {paginatedCoins.map(coin => (
               <tr key={coin.id}>
 
                 <td>{coin.rank}</td>
@@ -208,16 +234,16 @@ function CryptoTable({ coins }: CryptoTableProps) {
                   {formatCurrency(coin.price)}
                 </td>
 
-                <td className={getChangeClass(coin.percent_change_1h)}>
-                  {formatPercentage(coin.percent_change_1h)}
+                <td className={getChangeClass(coin.change_1h)}>
+                  {formatPercentage(coin.change_1h)}
                 </td>
 
-                <td className={getChangeClass(coin.percent_change_24h)}>
-                  {formatPercentage(coin.percent_change_24h)}
+                <td className={getChangeClass(coin.change_24h)}>
+                  {formatPercentage(coin.change_24h)}
                 </td>
 
-                <td className={getChangeClass(coin.percent_change_7d)}>
-                  {formatPercentage(coin.percent_change_7d)}
+                <td className={getChangeClass(coin.change_7d)}>
+                  {formatPercentage(coin.change_7d)}
                 </td>
 
                 <td>{formatCurrency(coin.market_cap)}</td>
@@ -225,7 +251,8 @@ function CryptoTable({ coins }: CryptoTableProps) {
                 <td>{formatCurrency(coin.volume_24h)}</td>
 
                 <td>
-                  {formatCompact(coin.circulating_supply)} {coin.symbol}
+                  {formatCompact(coin.circulating_supply)}{' '}
+  <span className="coin-symbol">{coin.symbol}</span>
                 </td>
 
               </tr>
@@ -243,9 +270,49 @@ function CryptoTable({ coins }: CryptoTableProps) {
         </table>
       </div>
 
-      <div className="table-footer">
-        Showing {sortedCoins.length} of {coins.length} cryptocurrencies
-      </div>
+<div className="table-footer">
+
+  <span>
+    Showing {sortedCoins.length === 0 ? 0 : startIndex + 1}
+    {'–'}
+    {Math.min(startIndex + coinsPerPage, sortedCoins.length)}
+    {' '}of {sortedCoins.length}
+  </span>
+
+  <div className="pagination">
+
+    <button
+      className="chip"
+      disabled={currentPage === 1}
+      onClick={() => setCurrentPage(currentPage - 1)}
+    >
+      Previous
+    </button>
+
+    {Array.from(
+      { length: totalPages },
+      (_, index) => index + 1
+    ).map(page => (
+      <button
+        key={page}
+        className={`chip ${currentPage === page ? 'selected' : ''}`}
+        onClick={() => setCurrentPage(page)}
+      >
+        {page}
+      </button>
+    ))}
+
+    <button
+      className="chip"
+      disabled={currentPage === totalPages || totalPages === 0}
+      onClick={() => setCurrentPage(currentPage + 1)}
+    >
+      Next
+    </button>
+
+  </div>
+
+</div>
 
     </section>
   )

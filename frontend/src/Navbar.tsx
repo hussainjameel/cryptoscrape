@@ -1,7 +1,13 @@
 
 import './Navbar.css'
 
-function Navbar() {
+  interface NavbarProps {
+    search: string
+    onSearchChange: (value: string) => void
+  }
+
+function Navbar({ search, onSearchChange }: NavbarProps) {
+console.log('Search value:', search)
   return (
     <header className="navbar">
 
@@ -49,11 +55,12 @@ function Navbar() {
           <circle cx="7" cy="7" r="5" />
           <path d="M11 11l3.5 3.5" />
         </svg>
-
+        
         <input
           type="text"
-          placeholder="Search coins"
-          aria-label="Search coins"
+          value={search}
+          onChange={(event) => onSearchChange(event.target.value)}
+          placeholder="Search cryptocurrencies..."
         />
 
         <kbd>/</kbd>

@@ -11,13 +11,16 @@
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .dashboard-header p {
   margin: 6px 0 0;
   font-size: 13px;
-  color: #8E99AA;
+  color: var(--text-secondary);
 }
+
+/* Refresh button */
 
 .refresh-button {
   display: flex;
@@ -27,24 +30,39 @@
   min-height: 36px;
   padding: 8px 12px;
 
-  background: transparent;
-  border: 1px solid #232B36;
+  background: rgba(0, 229, 255, 0.04);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
 
-  color: #B4BECD;
+  color: var(--accent-cyan);
   font: 600 13px 'Manrope', sans-serif;
   cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
 }
 
 .refresh-button:hover {
-  border-color: #E8B64C;
+  background: rgba(0, 229, 255, 0.09);
+  border-color: var(--accent-cyan);
   color: #FFFFFF;
+  box-shadow: var(--glow-cyan);
+}
+
+.refresh-button:active {
+  transform: scale(0.98);
 }
 
 .refresh-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  box-shadow: none;
 }
+
+/* Responsive */
 
 @media (max-width: 600px) {
   .dashboard-header {

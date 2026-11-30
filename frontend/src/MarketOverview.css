@@ -1,20 +1,63 @@
+
 .market-overview {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
+/* Stat cards */
+
 .stat-card {
-  background: #141A22;
-  border: 1px solid #232B36;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(16, 26, 41, 0.98),
+      rgba(11, 19, 32, 0.98)
+    );
+
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 18px 20px;
   min-width: 0;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Subtle ambient card lighting */
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-cyan),
+    transparent
+  );
+
+  opacity: 0.45;
+}
+
+.stat-card:hover {
+  border-color: var(--border-cyan);
+  box-shadow: var(--glow-cyan);
+  transform: translateY(-2px);
 }
 
 .stat-label {
   font-size: 11px;
-  color: #8E99AA;
+  color: var(--text-secondary);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-weight: 700;
@@ -25,13 +68,16 @@
   font-weight: 700;
   margin-top: 8px;
   letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .stat-subtitle {
   font-size: 12px;
-  color: #8E99AA;
+  color: var(--text-secondary);
   margin-top: 6px;
 }
+
+/* Dominance bar */
 
 .stat-bar {
   display: flex;
@@ -43,37 +89,45 @@
 }
 
 .dominance-btc {
-  background: #E8B64C;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
 }
 
 .dominance-eth {
-  background: #8C9EFF;
+  background: var(--accent-violet);
+  box-shadow: 0 0 8px rgba(155, 123, 255, 0.4);
 }
 
 .dominance-others {
-  background: #2C3541;
+  background: #34445A;
 }
 
+/* Market movement */
+
 .positive {
-  color: #3DD6A0;
+  color: var(--color-positive);
 }
 
 .negative {
-  color: #FF7A7A;
+  color: var(--color-negative);
 }
 
 .breadth-divider {
-  color: #8E99AA;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
 .breadth-up {
-  background: #3DD6A0;
+  background: var(--color-positive);
+  box-shadow: 0 0 8px rgba(57, 255, 136, 0.4);
 }
 
 .breadth-down {
-  background: #FF7A7A;
+  background: var(--color-negative);
+  box-shadow: 0 0 8px rgba(255, 77, 141, 0.4);
 }
+
+/* Responsive */
 
 @media (max-width: 900px) {
   .market-overview {
