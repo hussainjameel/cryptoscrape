@@ -1,6 +1,4 @@
-import pypandoc
 
-readme = r"""# CryptoScrape – Cryptocurrency Market Dashboard
 
 A full-stack cryptocurrency market monitoring application that scrapes market data from CoinMarketCap using a custom PHP scraping engine and presents it through an interactive React dashboard.
 
@@ -205,8 +203,4 @@ The frontend connects to the deployed backend through the `VITE_API_URL` environ
 
 **Developed by Hussain Jameel**  
 [Portfolio](https://hussainjameel.dev/) · [GitHub](https://github.com/hussainjameel)
-"""
 
-output_path = "/mnt/data/README.md"
-pypandoc.convert_text(readme, "md", format="md", outputfile=output_path, extra_args=["--standalone"])
-print(output_path)
