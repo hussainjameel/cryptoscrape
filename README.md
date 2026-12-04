@@ -4,7 +4,6 @@ A full-stack cryptocurrency market monitoring application that scrapes market da
 
 **Live Demo:** https://cryptoscrape.vercel.app/  
 **Backend API:** https://cryptoscrape-api.onrender.com/api.php  
-**Repository:** https://github.com/hussainjameel/cryptoscrape
 
 ---
 
