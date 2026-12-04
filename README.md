@@ -86,30 +86,6 @@ CryptoScrape uses a decoupled frontend and backend architecture.
 - Hosted the React production build on Vercel.
 - Configured frontend-to-backend communication through environment variables and CORS.
 
-## Project Structure
-
-```text
-cryptoscrape/
-│
-├── backend/
-│   ├── api.php
-│   ├── scraper.php
-│   └── Dockerfile
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── DashboardHeader.tsx
-│   │   ├── MarketOverview.tsx
-│   │   └── CryptoTable.tsx
-│   │
-│   ├── .env.example
-│   ├── package.json
-│   └── vite.config.ts
-│
-└── README.md
-```
 
 ## Getting Started
 
@@ -182,14 +158,6 @@ http://localhost:5173
 
 The frontend connects to the deployed backend through the `VITE_API_URL` environment variable.
 
-## Key Outcomes
-
-- Developed a custom PHP-based cryptocurrency scraping engine.
-- Retrieved and processed 100 cryptocurrency records.
-- Built a JSON API for frontend data consumption.
-- Delivered an interactive React and TypeScript dashboard.
-- Containerised and deployed the PHP backend using Docker.
-- Successfully deployed and integrated the frontend and backend as separate services.
 
 ## Future Improvements
 
